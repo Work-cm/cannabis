@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import Message from "@/models/Message";
 import { sendContactNotification } from "@/lib/mailer";
@@ -20,10 +20,12 @@ export async function POST(request) {
       message,
     });
 
-    // Send email notification (non-blocking)
-    sendContactNotification({ name, email, phone, subject, message }).catch((err) => {
-      console.error("[CONTACT EMAIL ERROR]", err.message);
-    });
+    // Send email notification after the response is sent (keeps serverless function alive)
+    after(() =>
+      sendContactNotification({ name, email, phone, subject, message }).catch((err) => {
+        console.error("[CONTACT EMAIL ERROR]", err.message);
+      })
+    );
 
     return NextResponse.json({ success: true }, { status: 201 });
   } catch {

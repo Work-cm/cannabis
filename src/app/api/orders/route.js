@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import Order from "@/models/Order";
 import { verifyToken } from "@/lib/auth";
@@ -31,13 +31,17 @@ export async function POST(request) {
       status: "pending",
     });
 
-    // Send email notifications (non-blocking): admin alert + customer confirmation
-    sendOrderNotification(order).catch((err) => {
-      console.error("[ORDER EMAIL ERROR]", err.message);
-    });
-    sendOrderConfirmation(order).catch((err) => {
-      console.error("[ORDER CONFIRMATION EMAIL ERROR]", err.message);
-    });
+    // Send email notifications after the response is sent (keeps serverless function alive)
+    after(() =>
+      Promise.all([
+        sendOrderNotification(order).catch((err) => {
+          console.error("[ORDER EMAIL ERROR]", err.message);
+        }),
+        sendOrderConfirmation(order).catch((err) => {
+          console.error("[ORDER CONFIRMATION EMAIL ERROR]", err.message);
+        }),
+      ])
+    );
 
     return NextResponse.json({ success: true, orderId: order.orderId }, { status: 201 });
   } catch (err) {
