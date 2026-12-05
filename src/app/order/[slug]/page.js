@@ -158,7 +158,7 @@ export default function OrderPage() {
               <span className="font-semibold text-forest">
                 {product.name} — {product.sizes?.[selectedSize]?.label || "Standard"}
               </span>{" "}
-              is in. We'll email{" "}
+              is in. We&apos;ll email{" "}
               <span className="font-semibold text-forest">{form.email}</span>{" "}
               the payment details to complete your order.
             </p>
@@ -245,7 +245,7 @@ export default function OrderPage() {
                     <p className="mt-1 text-sm font-semibold text-moss">${currentPrice.toFixed(2)} · BTC · Cash App · Zelle · Apple Pay</p>
                   </div>
                   <p className="text-sm text-bark/70 leading-relaxed">
-                    Send us a message on {chatChannel.name} with this product, your chosen amount and your delivery address — we'll confirm your order and send the payment details right away.
+                    Send us a message on {chatChannel.name} with this product, your chosen amount and your delivery address — we&apos;ll confirm your order and send the payment details right away.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
@@ -386,7 +386,7 @@ export default function OrderPage() {
                 <FaBitcoin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                 <p className="text-xs leading-relaxed text-bark/80">
                   <span className="font-semibold text-forest">Payment.</span>{" "}
-                  We accept Bitcoin, Cash App, Zelle and Apple Pay. After you place your order, we'll email you the payment details for your chosen method.
+                  We accept Bitcoin, Cash App, Zelle and Apple Pay. After you place your order, we&apos;ll email you the payment details for your chosen method.
                 </p>
               </div>
               </form>
